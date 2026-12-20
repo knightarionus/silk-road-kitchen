@@ -1,43 +1,24 @@
-# Silk Road Kitchen - mobile app
+# Silk Road Kitchen — mobile app
 
-> Input from the restaurant's stakeholders. This file is **the source of truth for what the
-> restaurant wants**. The coding agent reads it every time. Design photos are in `docs/`,
-> the specs (constitution and feature specs) are in `specs/`.
+Silk Road Kitchen is a busy family restaurant in Tashkent. On Friday and Saturday
+evenings every table is taken, and guests wait 40 minutes for plov that takes an
+hour to cook. The restaurant wants a mobile app.
 
-## The restaurant
+## Input from stakeholders
 
-Silk Road Kitchen is a busy family restaurant in Tashkent. Open daily 11:00-23:00.
-On Friday and Saturday evenings every table is taken, and guests wait about 40 minutes for
-plov, which takes an hour to cook.
+- **Dilshod (owner)** wants fewer empty tables from people who book and never come,
+  and wants guests to order their main dishes in advance so the kitchen can start on time.
+- **Malika (head chef)** needs pre-orders at least 2 hours before the booking, and
+  wants to see each dish and its quantity, not just a total price.
+- **Aziza (manager)** wants a simple app that her parents could use: big buttons,
+  few steps, clear prices in UZS. It must work on both Android and iPhone.
+- **Guests** told us: "I want to see the menu with photos and prices, pick a time,
+  and know for sure that my table is booked."
 
-## What the stakeholders said
+## Scope, sample data and how to run (added by the project team)
 
-**Owner**
-- "I want guests to book a table in the app instead of calling us."
-- "Guests should browse the menu and **pre-order their dishes**, so the food is ready when they arrive."
-- "Prices are in UZS (so'm). No online payment for now: guests pay in the restaurant."
+The stakeholder input above is the original brief. The scope, decisions and demo script are below.
 
-**Manager**
-- "My parents must be able to use it." -> **large buttons, few steps, big readable text**.
-- "A guest must always see what they chose and what it costs before they confirm."
-
-**Kitchen**
-- "Send us the pre-order together with the time when we must **start cooking**."
-- "Plov needs 60 minutes, salads 5-10. Start time = arrival time minus the longest dish."
-
-## What the app must do (scope)
-
-1. Show the menu (dishes with picture, category, price in UZS, preparation time).
-2. Let a guest book a table: date, time, number of guests, name and phone.
-3. Check that a table with enough seats is free; if not, suggest another time.
-4. Let the guest pre-order dishes with quantities and see the total in UZS.
-5. Confirm the booking and show a confirmation number.
-6. Show "My bookings" with status (requested / confirmed / cancelled) and let the guest cancel.
-
-Out of scope for now: online payment, user accounts / login, a restaurant-side admin app,
-push notifications.
-
-## Data the restaurant gave us (sample - confirm with the owner)
 
 - Tables: 8 tables - numbers 1-8, seats 2, 2, 4, 4, 4, 6, 6, 8.
 - A booking keeps a table for 2 hours.
@@ -68,3 +49,8 @@ npx expo start      # scan the QR code with Expo Go
 npm test            # unit tests of the booking logic
 npm run typecheck
 ```
+
+## Chef Malika: pre-order at least 2 hours before the booking
+Guests can only book from **tomorrow**, so a pre-order is always made more than 2 hours before the
+table time. The pre-order screen shows the **kitchen start time** (booking time minus the longest
+dish) so the chef sees when to start cooking.

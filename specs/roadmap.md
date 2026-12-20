@@ -37,10 +37,10 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Booking confirmed screen: big tick, number, summary, buttons "My bookings" and "Back to Home"; the booking in progress is cleared
 
 ## Phase 7 - My bookings (and saving on the phone)
-- [ ] My bookings screen: Upcoming / Past, booking cards with status chip, pre-order summary, Details and Cancel
-- [ ] Cancel asks for confirmation; status becomes `cancelled`; the table is free again
-- [ ] **Replan 1:** save bookings on the phone (AsyncStorage), update `tech-stack.md` first
-- [ ] Empty state: "No bookings yet" with a big "Book a table" button
+- [x] My bookings screen: Upcoming / Past, booking cards with status chip, pre-order summary, Details and Cancel
+- [x] Cancel asks for confirmation; status becomes `cancelled`; the table is free again
+- [x] **Replan 1:** save bookings on the phone (AsyncStorage), update `tech-stack.md` first
+- [x] Empty state: "No bookings yet" with a big "Book a table" button
 
 ## Phase 8 - Final check
 - [ ] Walk through the user flow of the lab: Friday 19:00, 4 guests, 1 plov + 2 salads

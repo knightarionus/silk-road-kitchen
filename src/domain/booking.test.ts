@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { MENU_ITEMS } from '../data/menu';
-import { createBooking, findFreeTable, isTableFree, nextConfirmationNumber, suggestOtherTimes } from './booking';
+import { cancelBooking, createBooking, findFreeTable, isTableFree, isUpcoming, nextConfirmationNumber, parseStoredBookings, sortPast, sortUpcoming, suggestOtherTimes } from './booking';
 import type { Booking, RestaurantTable } from './types';
 
 const TABLES: RestaurantTable[] = [
@@ -97,4 +97,46 @@ test('createBooking throws TABLE_TAKEN for a busy table and does not change the 
   const existing = [booking(2, '19:30')];
   assert.throws(() => createBooking(input(), existing), /TABLE_TAKEN/);
   assert.equal(existing.length, 1);
+});
+
+test('isUpcoming compares date and time with now', () => {
+  const b = booking(1, '19:00');
+  assert.equal(isUpcoming(b, new Date(2026, 11, 24, 12, 0)), true);
+  assert.equal(isUpcoming(b, new Date(2026, 11, 25, 18, 59)), true);
+  assert.equal(isUpcoming(b, new Date(2026, 11, 25, 19, 1)), false);
+  assert.equal(isUpcoming(b, new Date(2026, 11, 26, 9, 0)), false);
+});
+
+test('sortUpcoming: soonest first; sortPast: latest first; originals unchanged', () => {
+  const a = booking(1, '19:00', { id: 'a', date: '2026-12-25' });
+  const b = booking(1, '18:00', { id: 'b', date: '2026-12-25' });
+  const c = booking(1, '17:00', { id: 'c', date: '2026-12-24' });
+  const list = [a, b, c];
+  assert.deepEqual(sortUpcoming(list).map((x) => x.id), ['c', 'b', 'a']);
+  assert.deepEqual(sortPast(list).map((x) => x.id), ['a', 'b', 'c']);
+  assert.deepEqual(list.map((x) => x.id), ['a', 'b', 'c']);
+});
+
+test('cancelBooking changes only the right booking', () => {
+  const list = [booking(1, '19:00', { id: 'a' }), booking(2, '19:00', { id: 'b' })];
+  const out = cancelBooking(list, 'b');
+  assert.deepEqual(out.map((x) => x.status), ['confirmed', 'cancelled']);
+  assert.equal(list[1].status, 'confirmed');
+  assert.deepEqual(cancelBooking(list, 'nope'), list);
+});
+
+test('cancelled bookings free the table again', () => {
+  const list = [booking(2, '19:00', { id: 'a' })];
+  assert.equal(isTableFree(TABLES[1], list, '2026-12-25', '19:00'), false);
+  assert.equal(isTableFree(TABLES[1], cancelBooking(list, 'a'), '2026-12-25', '19:00'), true);
+});
+
+test('parseStoredBookings is safe with bad data and round-trips good data', () => {
+  assert.deepEqual(parseStoredBookings(null), []);
+  assert.deepEqual(parseStoredBookings('{'), []);
+  assert.deepEqual(parseStoredBookings('[]'), []);
+  assert.deepEqual(parseStoredBookings('{"a":1}'), []);
+  assert.deepEqual(parseStoredBookings('[1, null, {"id":"x"}]'), []);
+  const good = [booking(2, '19:00', { id: 'a' })];
+  assert.deepEqual(parseStoredBookings(JSON.stringify(good)), good);
 });

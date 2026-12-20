@@ -1,8 +1,9 @@
 import { createContext, useContext, useMemo, useReducer, type ReactNode } from 'react';
 
-import { MIN_GUESTS, bookableDates } from '@/data/restaurant';
+import { MIN_GUESTS, TABLES, bookableDates } from '@/data/restaurant';
 import { seedBookings } from '@/data/seed';
 import { todayString } from '@/domain/dates';
+import { createBooking } from '@/domain/booking';
 import { addToItems, setItemQuantity } from '@/domain/preorder';
 import type { Booking, MenuItem, OrderItem } from '@/domain/types';
 
@@ -19,12 +20,13 @@ export type Draft = {
   items: OrderItem[];
 };
 
-type State = { bookings: Booking[]; draft: Draft };
+type State = { bookings: Booking[]; draft: Draft; lastBookingId?: string };
 
 type Action =
   | { type: 'draft/update'; patch: Partial<Draft> }
   | { type: 'draft/addItem'; menuItem: MenuItem; quantity: number }
   | { type: 'draft/setQuantity'; menuItemId: string; quantity: number }
+  | { type: 'bookings/add'; booking: Booking }
   | { type: 'draft/reset' };
 
 function initialDraft(today: string): Draft {
@@ -49,6 +51,8 @@ function reducer(state: State, action: Action): State {
       return { ...state, draft: { ...state.draft, items: addToItems(state.draft.items, action.menuItem, action.quantity) } };
     case 'draft/setQuantity':
       return { ...state, draft: { ...state.draft, items: setItemQuantity(state.draft.items, action.menuItemId, action.quantity) } };
+    case 'bookings/add':
+      return { ...state, bookings: [...state.bookings, action.booking], lastBookingId: action.booking.id, draft: initialDraft(todayString()) };
     case 'draft/reset':
       return { ...state, draft: initialDraft(todayString()) };
   }
@@ -57,6 +61,10 @@ function reducer(state: State, action: Action): State {
 type Store = {
   bookings: Booking[];
   draft: Draft;
+  /** the booking confirmed last (for the Booking confirmed screen) */
+  lastBooking?: Booking;
+  /** creates and stores the booking in progress; throws 'TABLE_TAKEN' when the table is gone */
+  confirmBooking: () => Booking;
   updateDraft: (patch: Partial<Draft>) => void;
   addItem: (menuItem: MenuItem, quantity: number) => void;
   setQuantity: (menuItemId: string, quantity: number) => void;
@@ -71,6 +79,15 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     () => ({
       bookings: state.bookings,
       draft: state.draft,
+      lastBooking: state.bookings.find((b) => b.id === state.lastBookingId),
+      confirmBooking: () => {
+        const d = state.draft;
+        const table = TABLES.find((t) => t.number === d.tableNumber);
+        if (!table) throw new Error('NO_TABLE');
+        const booking = createBooking({ customer: { name: d.name, phone: d.phone }, table, date: d.date, time: d.time, guests: d.guests, items: d.items }, state.bookings);
+        dispatch({ type: 'bookings/add', booking });
+        return booking;
+      },
       updateDraft: (patch) => dispatch({ type: 'draft/update', patch }),
       addItem: (menuItem, quantity) => dispatch({ type: 'draft/addItem', menuItem, quantity }),
       setQuantity: (menuItemId, quantity) => dispatch({ type: 'draft/setQuantity', menuItemId, quantity }),

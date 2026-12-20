@@ -32,9 +32,9 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Quantity 0 removes the dish; an empty pre-order is allowed (booking without dishes)
 
 ## Phase 6 - Booking confirmed
-- [ ] Domain: `createBooking` (status confirmed, confirmation number `SRK-NNNN`)
-- [ ] "Confirm booking" creates the booking (and pre-order) and goes to Booking confirmed
-- [ ] Booking confirmed screen: big tick, number, summary, buttons "My bookings" and "Back to Home"; the booking in progress is cleared
+- [x] Domain: `createBooking` (status confirmed, confirmation number `SRK-NNNN`)
+- [x] "Confirm booking" creates the booking (and pre-order) and goes to Booking confirmed
+- [x] Booking confirmed screen: big tick, number, summary, buttons "My bookings" and "Back to Home"; the booking in progress is cleared
 
 ## Phase 7 - My bookings (and saving on the phone)
 - [ ] My bookings screen: Upcoming / Past, booking cards with status chip, pre-order summary, Details and Cancel

@@ -5,10 +5,10 @@ Small phases, in order. Each phase = one git branch + one folder `specs/YYYY-MM-
 sequence diagram in `docs/`. Tick the box when the phase is merged.
 
 ## Phase 1 - Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Tab bar with Home, Menu and My Bookings (tab bar visible everywhere)
-- [ ] Theme file `src/theme.ts` and a reusable big `Button` (>= 56 px)
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening hours, "Book a table" and "View menu" buttons
+- [x] Remove the example code of the Expo template (`npm run reset-project`)
+- [x] Tab bar with Home, Menu and My Bookings (tab bar visible everywhere)
+- [x] Theme file `src/theme.ts` and a reusable big `Button` (>= 56 px)
+- [x] Home screen as in `docs/wireframes/`: restaurant name, photo, opening hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 - Menu list
 - [ ] Domain types and sample menu data (name, category, price in UZS, preparation minutes)

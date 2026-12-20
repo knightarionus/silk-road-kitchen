@@ -19,6 +19,7 @@ hour to cook. The restaurant wants a mobile app.
 
 The stakeholder input above is the original brief. The scope, decisions and demo script are below.
 
+## Sample data
 
 - Tables: 8 tables - numbers 1-8, seats 2, 2, 4, 4, 4, 6, 6, 8.
 - A booking keeps a table for 2 hours.

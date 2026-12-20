@@ -43,7 +43,7 @@ push notifications.
 - A booking keeps a table for 2 hours.
 - Booking times offered: 17:00, 18:00, 18:30, 19:00, 19:30, 20:00.
 - Sample menu: Plov 65 000, Lagman 48 000, Shashlik 70 000, Manti 40 000 (mains);
-  Achichuk salad 22 000, Vitamin salad 20 000 (salads); Samsa 18 000 (snack);
+  Achichuk salad 22 000, Vitamin salad 20 000 (salads); Samsa 18 000 (also under mains);
   Green tea 8 000, Compote 12 000 (drinks). All prices in UZS.
 
 ## Design

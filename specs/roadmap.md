@@ -11,9 +11,9 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Home screen as in `docs/wireframes/`: restaurant name, photo, opening hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 - Menu list
-- [ ] Domain types and sample menu data (name, category, price in UZS, preparation minutes)
-- [ ] Menu screen: category chips (All, Mains, Salads, Drinks), list of dishes with picture, name, price
-- [ ] Price formatting helper `65 000 UZS` with a unit test
+- [x] Domain types and sample menu data (name, category, price in UZS, preparation minutes)
+- [x] Menu screen: category chips (All, Mains, Salads, Drinks), list of dishes with picture, name, price
+- [x] Price formatting helper `65 000 UZS` with a unit test
 
 ## Phase 3 - Book a table
 - [ ] Domain: `isTableFree`, `findFreeTable`, `suggestOtherTimes` with unit tests (sequence diagram steps 1-3)

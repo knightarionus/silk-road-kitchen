@@ -3,7 +3,8 @@ import { createContext, useContext, useMemo, useReducer, type ReactNode } from '
 import { MIN_GUESTS, bookableDates } from '@/data/restaurant';
 import { seedBookings } from '@/data/seed';
 import { todayString } from '@/domain/dates';
-import type { Booking } from '@/domain/types';
+import { addToItems } from '@/domain/preorder';
+import type { Booking, MenuItem, OrderItem } from '@/domain/types';
 
 /** The booking in progress (what the guest has chosen so far). */
 export type Draft = {
@@ -14,14 +15,19 @@ export type Draft = {
   phone: string;
   /** set when a free table was found for the current date/time/guests */
   tableNumber?: number;
+  /** the pre-order in progress */
+  items: OrderItem[];
 };
 
 type State = { bookings: Booking[]; draft: Draft };
 
-type Action = { type: 'draft/update'; patch: Partial<Draft> } | { type: 'draft/reset' };
+type Action =
+  | { type: 'draft/update'; patch: Partial<Draft> }
+  | { type: 'draft/addItem'; menuItem: MenuItem; quantity: number }
+  | { type: 'draft/reset' };
 
 function initialDraft(today: string): Draft {
-  return { date: bookableDates(today)[0], time: '19:00', guests: Math.max(MIN_GUESTS, 2), name: '', phone: '' };
+  return { date: bookableDates(today)[0], time: '19:00', guests: Math.max(MIN_GUESTS, 2), name: '', phone: '', items: [] };
 }
 
 function initialState(): State {
@@ -38,6 +44,8 @@ function reducer(state: State, action: Action): State {
       if (slotChanged && !('tableNumber' in action.patch)) next.tableNumber = undefined;
       return { ...state, draft: next };
     }
+    case 'draft/addItem':
+      return { ...state, draft: { ...state.draft, items: addToItems(state.draft.items, action.menuItem, action.quantity) } };
     case 'draft/reset':
       return { ...state, draft: initialDraft(todayString()) };
   }
@@ -47,6 +55,7 @@ type Store = {
   bookings: Booking[];
   draft: Draft;
   updateDraft: (patch: Partial<Draft>) => void;
+  addItem: (menuItem: MenuItem, quantity: number) => void;
   resetDraft: () => void;
 };
 
@@ -59,6 +68,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       bookings: state.bookings,
       draft: state.draft,
       updateDraft: (patch) => dispatch({ type: 'draft/update', patch }),
+      addItem: (menuItem, quantity) => dispatch({ type: 'draft/addItem', menuItem, quantity }),
       resetDraft: () => dispatch({ type: 'draft/reset' }),
     }),
     [state],

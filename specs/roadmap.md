@@ -16,10 +16,10 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Price formatting helper `65 000 UZS` with a unit test
 
 ## Phase 3 - Book a table
-- [ ] Domain: `isTableFree`, `findFreeTable`, `suggestOtherTimes` with unit tests (sequence diagram steps 1-3)
-- [ ] Booking store (Context) holding the booking in progress
-- [ ] Book a table screen: date < >, time chips, guests - +, name, phone, "Find a table"
-- [ ] Result box: table free -> button "Choose dishes"; no table -> message and suggested times (alt branch)
+- [x] Domain: `isTableFree`, `findFreeTable`, `suggestOtherTimes` with unit tests (sequence diagram steps 1-3)
+- [x] Booking store (Context) holding the booking in progress
+- [x] Book a table screen: date < >, time chips, guests - +, name, phone, "Find a table"
+- [x] Result box: table free -> button "Choose dishes"; no table -> message and suggested times (alt branch)
 
 ## Phase 4 - Dish details and add to pre-order
 - [ ] Menu rows open Dish details (picture, price, cooking time, description, quantity - +)
@@ -49,4 +49,4 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 
 ## Replan log
 - **Replan 1** (before Phase 7): bookings are saved on the phone, not only in memory.
-- **Replan 2** (before Phase 3): sample data makes **Saturday 19:00 fully booked**, so the "no table free" decision of the user flow can be shown.
+- **Replan 2** (before Phase 3): sample data makes **Saturday 19:00 fully booked** (suggested times 20:00 and 17:00), so the "no table free" decision of the user flow can be shown.

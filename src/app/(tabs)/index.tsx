@@ -15,7 +15,7 @@ export default function HomeScreen() {
       <Text style={styles.hours}>{RESTAURANT.hours}</Text>
       <Text style={styles.welcome}>{RESTAURANT.welcome}</Text>
       <View style={styles.buttons}>
-        <Button large label="Book a table" onPress={() => router.navigate('/bookings')} />
+        <Button large label="Book a table" onPress={() => router.navigate('/bookings/new')} />
         <Button large variant="secondary" label="View menu" onPress={() => router.navigate('/menu')} />
       </View>
     </Screen>

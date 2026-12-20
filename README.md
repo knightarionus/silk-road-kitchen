@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+# Silk Road Kitchen - mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> Input from the restaurant's stakeholders. This file is **the source of truth for what the
+> restaurant wants**. The coding agent reads it every time. Design photos are in `docs/`,
+> the specs (constitution and feature specs) are in `specs/`.
 
-## Get started
+## The restaurant
 
-1. Install dependencies
+Silk Road Kitchen is a busy family restaurant in Tashkent. Open daily 11:00-23:00.
+On Friday and Saturday evenings every table is taken, and guests wait about 40 minutes for
+plov, which takes an hour to cook.
 
-   ```bash
-   npm install
-   ```
+## What the stakeholders said
 
-2. Start the app
+**Owner**
+- "I want guests to book a table in the app instead of calling us."
+- "Guests should browse the menu and **pre-order their dishes**, so the food is ready when they arrive."
+- "Prices are in UZS (so'm). No online payment for now: guests pay in the restaurant."
 
-   ```bash
-   npx expo start
-   ```
+**Manager**
+- "My parents must be able to use it." -> **large buttons, few steps, big readable text**.
+- "A guest must always see what they chose and what it costs before they confirm."
 
-In the output, you'll find options to open the app in a
+**Kitchen**
+- "Send us the pre-order together with the time when we must **start cooking**."
+- "Plov needs 60 minutes, salads 5-10. Start time = arrival time minus the longest dish."
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## What the app must do (scope)
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. Show the menu (dishes with picture, category, price in UZS, preparation time).
+2. Let a guest book a table: date, time, number of guests, name and phone.
+3. Check that a table with enough seats is free; if not, suggest another time.
+4. Let the guest pre-order dishes with quantities and see the total in UZS.
+5. Confirm the booking and show a confirmation number.
+6. Show "My bookings" with status (requested / confirmed / cancelled) and let the guest cancel.
 
-## Get a fresh project
+Out of scope for now: online payment, user accounts / login, a restaurant-side admin app,
+push notifications.
 
-When you're ready, run:
+## Data the restaurant gave us (sample - confirm with the owner)
+
+- Tables: 8 tables - numbers 1-8, seats 2, 2, 4, 4, 4, 6, 6, 8.
+- A booking keeps a table for 2 hours.
+- Booking times offered: 17:00, 18:00, 18:30, 19:00, 19:30, 20:00.
+- Sample menu: Plov 65 000, Lagman 48 000, Shashlik 70 000, Manti 40 000 (mains);
+  Achichuk salad 22 000, Vitamin salad 20 000 (salads); Samsa 18 000 (snack);
+  Green tea 8 000, Compote 12 000 (drinks). All prices in UZS.
+
+## Design
+
+- `docs/wireframes/` - wireframes of the screens and the user flow (Lab 13, Section 1).
+- `docs/uml/` - class diagram and sequence diagram (Lab 13, Section 2).
+
+## How to run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start      # scan the QR code with Expo Go
+npm test            # unit tests of the booking logic
+npm run typecheck
 ```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.

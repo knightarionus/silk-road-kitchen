@@ -51,6 +51,15 @@ push notifications.
 - `docs/wireframes/` - wireframes of the screens and the user flow (Lab 13, Section 1).
 - `docs/uml/` - class diagram and sequence diagram (Lab 13, Section 2).
 
+## Try it (demo script)
+
+- **Lab scenario:** Home > Book a table > `>` four times to Friday > guests `+` to 4 > name and phone > Find a table
+  (Table 3 is free) > Choose dishes > Plov > Add > Achichuk salad > `+` > Add > View pre-order (3)
+  > Confirm booking -> `SRK-1001`, total 109 000 UZS, kitchen starts cooking at 18:00.
+- **No table free:** same, but choose **Saturday** at 19:00 -> "Sorry, no table ..." with 20:00 and 17:00.
+- My bookings shows the booking (Details, Cancel); close and reopen the app: it is still there.
+- Menu prices, tables and the "busy" Friday/Saturday bookings are **sample data** (`src/data/`).
+
 ## How to run
 
 ```bash

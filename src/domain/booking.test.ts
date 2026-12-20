@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { findFreeTable, isTableFree, suggestOtherTimes } from './booking';
+import { MENU_ITEMS } from '../data/menu';
+import { createBooking, findFreeTable, isTableFree, nextConfirmationNumber, suggestOtherTimes } from './booking';
 import type { Booking, RestaurantTable } from './types';
 
 const TABLES: RestaurantTable[] = [
@@ -65,4 +66,35 @@ test('suggestOtherTimes returns at most 3 and may be empty', () => {
   assert.equal(suggestOtherTimes(TABLES, [], '2026-12-25', '19:00', 2, SLOTS).length, 3);
   const full = TABLES.flatMap((t) => SLOTS.map((s) => booking(t.number, s)));
   assert.deepEqual(suggestOtherTimes(TABLES, full, '2026-12-25', '19:00', 2, SLOTS), []);
+});
+
+const input = (over: object = {}) => ({ customer: { name: ' Aziz ', phone: '998901234567' }, table: TABLES[1], date: '2026-12-25', time: '19:00', guests: 4, items: [], ...over });
+
+test('nextConfirmationNumber starts at SRK-1001 and counts up', () => {
+  assert.equal(nextConfirmationNumber([]), 'SRK-1001');
+  assert.equal(nextConfirmationNumber([booking(1, '17:00', { number: 'SRK-0007' })]), 'SRK-1001');
+  assert.equal(nextConfirmationNumber([booking(1, '17:00', { number: 'SRK-1001' })]), 'SRK-1002');
+});
+
+test('createBooking: confirmed booking without dishes has no pre-order', () => {
+  const b = createBooking(input(), []);
+  assert.equal(b.status, 'confirmed');
+  assert.equal(b.number, 'SRK-1001');
+  assert.equal(b.tableNumber, 2);
+  assert.equal(b.customer.name, 'Aziz');
+  assert.equal(b.preOrder, undefined);
+});
+
+test('createBooking: with dishes it has a pre-order with the same items', () => {
+  const plov = MENU_ITEMS.find((m) => m.id === 'plov')!;
+  const items = [{ menuItem: plov, quantity: 1 }];
+  const b = createBooking(input({ items }), [], new Date('2026-12-20T10:00:00Z'));
+  assert.deepEqual(b.preOrder?.items, items);
+  assert.equal(b.preOrder?.createdAt, '2026-12-20T10:00:00.000Z');
+});
+
+test('createBooking throws TABLE_TAKEN for a busy table and does not change the list', () => {
+  const existing = [booking(2, '19:30')];
+  assert.throws(() => createBooking(input(), existing), /TABLE_TAKEN/);
+  assert.equal(existing.length, 1);
 });

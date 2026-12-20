@@ -1,4 +1,5 @@
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
@@ -14,7 +15,8 @@ const MAX_QUANTITY = 9;
 
 export default function PreOrderScreen() {
   const router = useRouter();
-  const { draft, setQuantity } = useBookingStore();
+  const { draft, setQuantity, confirmBooking, updateDraft } = useBookingStore();
+  const [taken, setTaken] = useState(false);
 
   if (draft.tableNumber === undefined) {
     return (
@@ -27,8 +29,28 @@ export default function PreOrderScreen() {
 
   const start = kitchenStartTime(draft.time, draft.items);
 
+  const confirm = () => {
+    try {
+      confirmBooking();
+      router.replace('/bookings/confirmed');
+    } catch {
+      // the table was taken by someone else in the meantime: the guest has to choose again
+      updateDraft({ tableNumber: undefined });
+      setTaken(true);
+    }
+  };
+
+  if (taken) {
+    return (
+      <Screen footer={<Button large label="Book a table" onPress={() => router.navigate('/bookings/new')} />}>
+        <Text accessibilityRole="header" style={styles.title}>Pre-order</Text>
+        <Text accessibilityRole="alert" style={styles.body}>Sorry, this table was just taken. Please choose another time.</Text>
+      </Screen>
+    );
+  }
+
   return (
-    <Screen>
+    <Screen footer={<Button large label="Confirm booking" onPress={confirm} />}>
       <Text accessibilityRole="header" style={styles.title}>Pre-order</Text>
 
       <View style={styles.summary}>

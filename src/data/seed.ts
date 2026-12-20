@@ -5,7 +5,7 @@ import { BOOKABLE_DAYS_AHEAD } from './restaurant';
 function seed(date: string, tableNumber: number, time: string, n: number): Booking {
   return {
     id: `seed-${date}-${tableNumber}-${time}`,
-    number: `SRK-${String(9000 + n).padStart(4, '0')}`,
+    number: `SRK-${String(n).padStart(4, '0')}`,
     customer: { name: 'Guest', phone: '998900000000' },
     tableNumber,
     date,

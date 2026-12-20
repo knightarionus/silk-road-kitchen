@@ -1,5 +1,5 @@
 // Business rules of the booking (class diagram: Table.isFree, BookingService.findFreeTable).
-import { toMinutes } from './dates';
+import { parseDate, toMinutes } from './dates';
 import type { Booking, Customer, OrderItem, RestaurantTable } from './types';
 
 /** A booking keeps its table for this long (tech-stack.md). */
@@ -80,4 +80,53 @@ export function createBooking(input: NewBooking, bookings: Booking[], now: Date 
     status: 'confirmed',
     preOrder: input.items.length > 0 ? { items: input.items.map((i) => ({ ...i })), createdAt: now.toISOString() } : undefined,
   };
+}
+
+/** Is the booking still to come (date and time not in the past)? */
+export function isUpcoming(booking: Booking, now: Date = new Date()): boolean {
+  const start = parseDate(booking.date);
+  start.setMinutes(toMinutes(booking.time));
+  return start.getTime() >= now.getTime();
+}
+
+const startOf = (b: Booking) => `${b.date} ${b.time}`;
+
+/** Soonest first. */
+export function sortUpcoming(bookings: Booking[]): Booking[] {
+  return [...bookings].sort((a, b) => startOf(a).localeCompare(startOf(b)));
+}
+
+/** Latest first. */
+export function sortPast(bookings: Booking[]): Booking[] {
+  return [...bookings].sort((a, b) => startOf(b).localeCompare(startOf(a)));
+}
+
+/** Booking.cancel(): a new list where the booking has the status cancelled. */
+export function cancelBooking(bookings: Booking[], id: string): Booking[] {
+  return bookings.map((b) => (b.id === id && b.status !== 'cancelled' ? { ...b, status: 'cancelled' as const } : b));
+}
+
+const STATUSES = ['requested', 'confirmed', 'cancelled'];
+
+function looksLikeBooking(x: unknown): x is Booking {
+  if (typeof x !== 'object' || x === null) return false;
+  const b = x as Record<string, unknown>;
+  const c = b.customer as Record<string, unknown> | undefined;
+  return (
+    typeof b.id === 'string' && typeof b.number === 'string' && typeof b.tableNumber === 'number' &&
+    typeof b.date === 'string' && typeof b.time === 'string' && typeof b.guests === 'number' &&
+    typeof b.status === 'string' && STATUSES.includes(b.status) &&
+    typeof c === 'object' && c !== null && typeof c.name === 'string' && typeof c.phone === 'string'
+  );
+}
+
+/** Reads the saved bookings; anything unexpected gives an empty list (the app must never crash on bad data). */
+export function parseStoredBookings(json: string | null): Booking[] {
+  if (!json) return [];
+  try {
+    const data: unknown = JSON.parse(json);
+    return Array.isArray(data) ? data.filter(looksLikeBooking) : [];
+  } catch {
+    return [];
+  }
 }

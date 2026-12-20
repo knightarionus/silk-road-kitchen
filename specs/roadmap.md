@@ -43,9 +43,9 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Empty state: "No bookings yet" with a big "Book a table" button
 
 ## Phase 8 - Final check
-- [ ] Walk through the user flow of the lab: Friday 19:00, 4 guests, 1 plov + 2 salads
-- [ ] Walk through the "no table free" branch (Saturday 19:00 is full in the sample data)
-- [ ] All buttons >= 56 px, text >= 18 pt, README "How to run" correct
+- [x] Walk through the user flow of the lab: Friday 19:00, 4 guests, 1 plov + 2 salads
+- [x] Walk through the "no table free" branch (Saturday 19:00 is full in the sample data)
+- [x] All buttons >= 56 px, text >= 18 pt, README "How to run" correct
 
 ## Replan log
 - **Replan 3** (Phase 4): the bar "View pre-order" needs a target, so Phase 4 adds a plain list version of the Pre-order screen; Phase 5 turns it into the full screen.

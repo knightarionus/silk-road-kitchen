@@ -22,9 +22,9 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Result box: table free -> button "Choose dishes"; no table -> message and suggested times (alt branch)
 
 ## Phase 4 - Dish details and add to pre-order
-- [ ] Menu rows open Dish details (picture, price, cooking time, description, quantity - +)
-- [ ] "Add to pre-order" stores the dish in the booking in progress and returns to the Menu
-- [ ] Menu shows the bar "View pre-order (n)" while a booking is in progress
+- [x] Menu rows open Dish details (picture, price, cooking time, description, quantity - +)
+- [x] "Add to pre-order" stores the dish in the booking in progress and returns to the Menu
+- [x] Menu shows the bar "View pre-order (n)" while a booking is in progress; it opens a **simple Pre-order list** (stub, completed in Phase 5)
 
 ## Phase 5 - Pre-order screen
 - [ ] Domain: `orderItemSubtotal`, `preOrderTotal`, `kitchenStartTime` with unit tests
@@ -48,5 +48,6 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [ ] All buttons >= 56 px, text >= 18 pt, README "How to run" correct
 
 ## Replan log
+- **Replan 3** (Phase 4): the bar "View pre-order" needs a target, so Phase 4 adds a plain list version of the Pre-order screen; Phase 5 turns it into the full screen.
 - **Replan 1** (before Phase 7): bookings are saved on the phone, not only in memory.
 - **Replan 2** (before Phase 3): sample data makes **Saturday 19:00 fully booked** (suggested times 20:00 and 17:00), so the "no table free" decision of the user flow can be shown.

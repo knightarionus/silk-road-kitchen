@@ -1,6 +1,9 @@
+/** 1250000 -> "1 250 000" (same on every device; no Intl needed) */
+export function groupThousands(amount: number): string {
+  return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
 /** 65000 -> "65 000 UZS" */
 export function formatUzs(amount: number): string {
-  const digits = Math.round(amount).toString();
-  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  return `${grouped} UZS`;
+  return `${groupThousands(amount)} UZS`;
 }

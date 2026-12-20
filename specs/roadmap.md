@@ -27,9 +27,9 @@ sequence diagram in `docs/`. Tick the box when the phase is merged.
 - [x] Menu shows the bar "View pre-order (n)" while a booking is in progress; it opens a **simple Pre-order list** (stub, completed in Phase 5)
 
 ## Phase 5 - Pre-order screen
-- [ ] Domain: `orderItemSubtotal`, `preOrderTotal`, `kitchenStartTime` with unit tests
-- [ ] Pre-order screen: booking summary, dish rows with - +, total in UZS, kitchen start time, "+ Add more dishes"
-- [ ] Quantity 0 removes the dish; an empty pre-order is allowed (booking without dishes)
+- [x] Domain: `orderItemSubtotal`, `preOrderTotal`, `kitchenStartTime` with unit tests
+- [x] Pre-order screen: booking summary, dish rows with - +, total in UZS, kitchen start time, "+ Add more dishes"
+- [x] Quantity 0 removes the dish; an empty pre-order is allowed (booking without dishes)
 
 ## Phase 6 - Booking confirmed
 - [ ] Domain: `createBooking` (status confirmed, confirmation number `SRK-NNNN`)
